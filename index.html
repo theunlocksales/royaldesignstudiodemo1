@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Royal Design Studio - Premium 3D Visualization Services: Interior, Exterior, and Animated Walkthroughs in Indore.">
+    <title>Royal Design Studio | Premium 3D Visualizer</title>
+    
+    <!-- Fonts - Poppins is retained for a professional look, as per your template -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- External Libraries (Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Particles.js is great for the hero background -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Custom CSS Styles -->
+    <style>
+        /* ==================== PREMIUM DARK THEME VARIABLES ==================== */
+        :root {
+            /* Brand Colors (Dark and Premium Gold) */
+            --dark-primary: #1a1a1a; /* Deep Charcoal */
+            --dark-secondary: #292929; /* Slightly lighter for contrast */
+            --gold-accent: #D4AF37; /* Matte Gold/Bronze */
+            --gold-light: #e6b84a;
+            --white: #f0f0f0;
+            --gray-text: #b0b0b0;
+            
+            /* Gradients */
+            --gradient-dark: linear-gradient(135deg, var(--dark-primary) 0%, var(--dark-secondary) 100%);
+            --gradient-gold: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-light) 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.6);
+            --shadow-gold: 0 4px 25px rgba(212, 175, 55, 0.4);
+            
+            /* Transitions */
+            --transition-fast: 0.3s ease;
+            --transition-medium: 0.5s ease;
+        }
+
+        /* ==================== GLOBAL RESET & BASE STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--gray-text);
+            overflow-x: hidden;
+            background: var(--dark-primary);
+            cursor: none; /* Hide default cursor */
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ==================== MOUSE TRACKER (PREMIUM ANIMATION) ==================== */
+        #mouse-tracker {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 500;
+            opacity: 0; 
+            transition: opacity 0.3s ease-in-out;
+            transform: translate(-50%, -50%);
+            /* Matte Gold gradient for the glow */
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.15) 0%, rgba(26, 26, 26, 0) 70%);
+            filter: blur(50px);
+        }
+
+        .show-tracker {
+            opacity: 1 !important;
+        }
+        
+        /* ==================== CONTAINER & UTILITIES ==================== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .highlight {
+            color: var(--gold-accent);
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 40px;
+            }
+        }
+
+        /* ==================== NAVBAR ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95); /* Semi-transparent dark background */
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 12px 0;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar.scrolled {
+            padding: 8px 0;
+            background: rgba(26, 26, 26, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-gold);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--dark-primary);
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .logo-tagline {
+            font-size: 0.6rem;
+            color: var(--gold-accent);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: none;
+        }
+
+        .mobile-toggle {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+            position: relative;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--gold-accent);
+            border-radius: 3px;
+            transition: var(--transition-fast);
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 65px;
+            right: -100%;
+            width: 280px;
+            height: calc(100vh - 65px);
+            background: var(--dark-secondary);
+            padding: 20px 0;
+            transition: right 0.4s ease;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-link {
+            display: block;
+            padding: 15px 30px;
+            color: var(--white);
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-fast);
+            font-size: 0.95rem;
+        }
+
+        .mobile-link:active {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold-accent);
+        }
+
+        @media (min-width: 1024px) {
+            .nav-menu {
+                display: flex;
+                gap: 35px;
+                align-items: center;
+            }
+            
+            .nav-link {
+                color: var(--white);
+                font-size: 0.95rem;
+                font-weight: 600;
+                position: relative;
+                transition: var(--transition-fast);
+            }
+            
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: var(--gold-accent);
+                transition: width var(--transition-fast);
+            }
+            
+            .nav-link:hover::after,
+            .nav-link.active::after {
+                width: 100%;
+            }
+            
+            .nav-link:hover,
+            .nav-link.active {
+                color: var(--gold-accent);
+            }
+            
+            .btn-nav-cta {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 25px;
+                background: var(--gradient-gold);
+                color: var(--dark-primary);
+                font-weight: 700;
+                border-radius: 8px;
+                transition: all var(--transition-fast);
+            }
+            
+            .btn-nav-cta:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-gold);
+            }
+            
+            .mobile-toggle {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: none;
+            }
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark-primary);
+            padding-top: 70px;
+            overflow: hidden;
+            border-bottom: 4px solid var(--dark-secondary);
+        }
+
+        .particles-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            padding: 30px 20px;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--gray-text);
+            margin-bottom: 30px;
+        }
+        
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+            .hero-subtitle {
+                font-size: 1.15rem;
+                max-width: 800px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        /* ==================== BUTTONS ==================== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 30px;
+            background: var(--gradient-gold);
+            color: var(--dark-primary);
+            font-weight: 700;
+            border-radius: 10px;
+            transition: all var(--transition-fast);
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 30px;
+            background: transparent;
+            color: var(--gold-accent);
+            font-weight: 700;
+            border: 2px solid var(--gold-accent);
+            border-radius: 10px;
+            transition: all var(--transition-fast);
+            font-size: 0.95rem;
+        }
+
+        @media (min-width: 1024px) {
+            .btn-primary:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 30px rgba(212, 175, 55, 0.7);
+            }
+            
+            .btn-secondary:hover {
+                background: var(--gold-accent);
+                color: var(--dark-primary);
+            }
+        }
+
+        /* ==================== SECTION STYLES ==================== */
+        section {
+            padding: 60px 0;
+            background: var(--dark-secondary);
+        }
+        
+        .hero {
+            background: var(--dark-primary);
+        }
+
+        .services-section, .portfolio-section {
+            background: var(--dark-primary); /* Dark sections for content */
+            border-top: 1px solid var(--dark-secondary);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-accent);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        /* ==================== SERVICES SECTION ==================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--dark-secondary);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid rgba(212, 175, 55, 0.1);
+            transition: all var(--transition-fast);
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-gold);
+            border-color: var(--gold-accent);
+        }
+
+        .service-icon-lg {
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .service-icon-lg svg {
+            width: 35px;
+            height: 35px;
+            color: var(--gold-accent);
+        }
+
+        .service-card h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--gray-text);
+        }
+
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ==================== PORTFOLIO SECTION ==================== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-medium);
+            cursor: pointer;
+            background: var(--dark-secondary);
+            border: 2px solid var(--dark-secondary);
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+            border-color: var(--gold-accent);
+            z-index: 10;
+        }
+
+        .portfolio-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://placehold.co/800x800/292929/D4AF37?text=Image+Needed');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Dark overlay for text readability */
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+        }
+
+        .portfolio-category-tag {
+            font-size: 0.75rem;
+            color: var(--dark-primary);
+            background: var(--gold-accent);
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .portfolio-title {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        
+        @media (min-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+            .portfolio-item {
+                height: 280px;
+            }
+        }
+
+        /* ==================== CONTACT SECTION ==================== */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .contact-info-box {
+            background: var(--dark-primary);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+
+        .contact-icon-small {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon-small svg {
+            width: 24px;
+            height: 24px;
+            color: var(--dark-primary);
+        }
+
+        .contact-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            margin-bottom: 5px;
+        }
+
+        .contact-item p, .contact-item a {
+            font-size: 0.95rem;
+            color: var(--white);
+            transition: var(--transition-fast);
+        }
+
+        .contact-item a:hover {
+            color: var(--gold-light);
+        }
+
+        @media (min-width: 1024px) {
+            .contact-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+            }
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--dark-primary);
+            color: var(--white);
+            padding: 40px 0 20px;
+            text-align: center;
+            border-top: 1px solid var(--dark-secondary);
+        }
+        
+        .footer-logo {
+            justify-content: center;
+        }
+        
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+            margin-top: 15px;
+        }
+
+
+        /* ==================== REVEAL ANIMATIONS (from template) ==================== */
+        .reveal-left, .reveal-right, .reveal-top, .reveal-bottom {
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .reveal-left { transform: translateX(-30px); }
+        .reveal-right { transform: translateX(30px); }
+        .reveal-top { transform: translateY(-30px); }
+        .reveal-bottom { transform: translateY(30px); }
+
+        .reveal-left.visible, .reveal-right.visible, .reveal-top.visible, .reveal-bottom.visible {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. MOUSE TRACKER ELEMENT -->
+    <div id="mouse-tracker"></div>
+    
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">RDS</div>
+                <div class="logo-text">
+                    <span class="logo-name">ROYAL DESIGN STUDIO</span>
+                    <span class="logo-tagline">3D VISUALIZER</span>
+                </div>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#portfolio" class="nav-link">Portfolio</a>
+                <a href="#contact" class="nav-link btn-nav-cta">
+                    <i data-lucide="phone"></i> Contact Us
+                </a>
+            </div>
+            
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home" class="mobile-link">🏠 Home</a>
+            <a href="#services" class="mobile-link">🎯 Services</a>
+            <a href="#portfolio" class="mobile-link">💼 Portfolio</a>
+            <a href="#contact" class="mobile-link">📞 Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home">
+        <div id="particles-js" class="particles-bg"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title reveal-top">
+                Crafting <span class="highlight">Luxury Architectural Visions</span> for Indore
+            </h1>
+            
+            <p class="hero-subtitle reveal-top" style="animation-delay: 0.2s;">
+                Royal Design Studio is your partner for premium 3D visualization, turning architectural blueprints into photorealistic interior, exterior, and immersive animated walkthrough experiences.
+            </p>
+            
+            <div class="hero-buttons reveal-bottom" style="animation-delay: 0.4s; margin-top: 40px;">
+                <a href="#portfolio" class="btn-primary">
+                    <i data-lucide="eye"></i> View Premium Portfolio
+                </a>
+                <a href="tel:9098329768" class="btn-secondary">
+                    <i data-lucide="phone"></i> Call Now: 9098329768
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header reveal-top">
+                <span class="section-tag">OUR EXPERTISE</span>
+                <h2 class="section-title">
+                    High-Fidelity <span class="highlight">3D Services</span>
+                </h2>
+                <p class="section-subtitle" style="color: var(--gray-text);">
+                    We translate complex designs into stunning visual realities, providing clients with clarity and confidence in their projects.
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                
+                <!-- SERVICE 1: Interior -->
+                <div class="service-card reveal-bottom">
+                    <div class="service-icon-lg">
+                        <i data-lucide="sofa"></i>
+                    </div>
+                    <h4>Interior Visualization</h4>
+                    <p>
+                        Detailed photorealistic renderings focusing on mood, lighting, textures, and bespoke furniture placement for luxurious indoor spaces.
+                    </p>
+                </div>
+                
+                <!-- SERVICE 2: Exterior -->
+                <div class="service-card reveal-bottom" style="animation-delay: 0.1s;">
+                    <div class="service-icon-lg">
+                        <i data-lucide="building"></i>
+                    </div>
+                    <h4>Exterior Visualization</h4>
+                    <p>
+                        Architectural visuals showcasing the building facade, landscape design, material finishes, and environmental integration with true-to-life shadows.
+                    </p>
+                </div>
+                
+                <!-- SERVICE 3: Walkthrough -->
+                <div class="service-card reveal-bottom" style="animation-delay: 0.2s;">
+                    <div class="service-icon-lg">
+                        <i data-lucide="film"></i>
+                    </div>
+                    <h4>Animated Walkthroughs</h4>
+                    <p>
+                        Immersive, cinematic video tours that guide viewers through the project, offering a dynamic sense of space, scale, and flow.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO SECTION ==================== -->
+    <section class="portfolio-section" id="portfolio">
+        <div class="container">
+            <div class="section-header reveal-top">
+                <span class="section-tag">OUR GALLERY</span>
+                <h2 class="section-title">
+                    Featured <span class="highlight">Premium Works</span>
+                </h2>
+                <p class="section-subtitle" style="color: var(--gray-text);">
+                    A selection of the four key images provided, representing our highest standard of quality and detail.
+                </p>
+            </div>
+            
+            <div class="portfolio-grid reveal-bottom">
+                <!-- Portfolio Item 1 (Placeholder) -->
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder" style="background-image: url('https://placehold.co/800x800/292929/D4AF37?text=Image+1+%7C+Interior');">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-category-tag">INTERIOR LUXE</span>
+                        <h3 class="portfolio-title">Modern Living Area</h3>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 2 (Placeholder) -->
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder" style="background-image: url('https://placehold.co/800x800/292929/D4AF37?text=Image+2+%7C+Exterior');">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-category-tag">ARCHITECTURAL</span>
+                        <h3 class="portfolio-title">Contemporary Facade</h3>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 3 (Placeholder) -->
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder" style="background-image: url('https://placehold.co/800x800/292929/D4AF37?text=Image+3+%7C+Walkthrough');">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-category-tag">ANIMATION STILL</span>
+                        <h3 class="portfolio-title">Cinematic Entrance</h3>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 4 (Placeholder) -->
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder" style="background-image: url('https://placehold.co/800x800/292929/D4AF37?text=Image+4+%7C+Conceptual');">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-category-tag">CONCEPT DESIGN</span>
+                        <h3 class="portfolio-title">Luxury Balcony View</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px; color: var(--gray-text); font-size: 0.9rem;">
+                *Please replace the placeholder images above with the four high-resolution visuals provided by the client.
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="contact-section" id="contact" style="background: var(--dark-secondary);">
+        <div class="container">
+            <div class="section-header reveal-top">
+                <span class="section-tag">CONNECT WITH US</span>
+                <h2 class="section-title">
+                    Start Your <span class="highlight">Visualization Project</span>
+                </h2>
+                <p class="section-subtitle" style="color: var(--gray-text);">
+                    Reach out to Royal Design Studio today to discuss your detailed 3D rendering needs.
+                </p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info-box reveal-left">
+                    <p style="color: var(--gray-text); margin-bottom: 30px;">
+                        We are committed to delivering results that exceed expectations. Contact us via phone or visit our studio in Indore.
+                    </p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon-small">
+                            <i data-lucide="phone"></i>
+                        </div>
+                        <div>
+                            <h4>Contact Number</h4>
+                            <a href="tel:9098329768" style="font-weight: 600;">9098329768</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon-small">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <div>
+                            <h4>Studio Location</h4>
+                            <p>Usha nagar mhow naka square, Indore</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon-small">
+                            <i data-lucide="mail"></i>
+                        </div>
+                        <div>
+                            <h4>General Inquiry</h4>
+                            <p>info@royaldesignstudio.in (Example)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info-box reveal-right">
+                    <h3 style="color: var(--white); font-weight: 700; margin-bottom: 20px;">Schedule a Consultation</h3>
+                    <form id="contactForm">
+                         <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="text" id="name" placeholder="Your Full Name *" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--dark-secondary); background: var(--dark-primary); color: var(--white);">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="tel" id="phone" placeholder="Contact Number (WhatsApp preferred) *" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--dark-secondary); background: var(--dark-primary); color: var(--white);">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 25px;">
+                            <textarea id="message" rows="4" placeholder="Tell us about your project (Interior/Exterior/Walkthrough)" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--dark-secondary); background: var(--dark-primary); color: var(--white); resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">
+                            <i data-lucide="send"></i> Send Inquiry
+                        </button>
+                        <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: var(--gray-text);">We will respond within 4 business hours.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <div class="logo-icon">RDS</div>
+                <div class="logo-text">
+                    <span class="logo-name">ROYAL DESIGN STUDIO</span>
+                    <span class="logo-tagline">3D VISUALIZER</span>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Royal Design Studio. All Rights Reserved. | Usha nagar mhow naka square, Indore.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript - Combined Logic (Navbar, Scroll Reveal, Mouse Tracker) -->
+    <script>
+        
+        // ==================== INITIALIZATION ==================== 
+        document.addEventListener('DOMContentLoaded', function() {
+            initNavbar();
+            initParticles();
+            initScrollAnimations();
+            initSmoothScroll();
+            initLucideIcons();
+            initMouseTracker(); // The premium animation
+            initContactForm(); 
+            
+            console.log('🚀 Royal Design Studio Website Loaded!');
+        });
+
+        // ==================== NAVBAR FUNCTIONALITY ==================== 
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            const mobileToggle = document.getElementById('mobileToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Mobile menu toggle
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    mobileToggle.classList.toggle('active');
+                    mobileMenu.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking a link
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileToggle.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                });
+            });
+        }
+        
+        // ==================== PREMIUM MOUSE TRACKER ==================== 
+        function initMouseTracker() {
+            const tracker = document.getElementById('mouse-tracker');
+            let trackerVisible = false;
+
+            document.addEventListener('mousemove', (e) => {
+                // Update the tracker position based on the cursor coordinates
+                tracker.style.left = `${e.clientX}px`;
+                tracker.style.top = `${e.clientY}px`;
+                
+                // Show the tracker when the mouse is moving
+                if (!trackerVisible) {
+                    tracker.classList.add('show-tracker');
+                    trackerVisible = true;
+                }
+            });
+
+            // Optional: Hide tracker when mouse leaves the document body
+            document.addEventListener('mouseleave', () => {
+                tracker.classList.remove('show-tracker');
+                trackerVisible = false;
+            });
+        }
+
+        // ==================== PARTICLES.JS INITIALIZATION (Modified for dark theme) ==================== 
+        function initParticles() {
+            if (typeof particlesJS !== 'undefined') {
+                const particleCount = window.innerWidth < 768 ? 40 : 80;
+                
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { value: particleCount, density: { enable: true, value_area: 800 } },
+                        color: { value: '#D4AF37' }, /* Gold color */
+                        shape: { type: 'circle' },
+                        opacity: { value: 0.2, random: false }, /* Subtle opacity */
+                        size: { value: 2, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: '#D4AF37', /* Gold color */
+                            opacity: 0.1, /* Very subtle lines */
+                            width: 1
+                        },
+                        move: { enable: true, speed: 1.5, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: {
+                            onhover: { enable: window.innerWidth >= 1024, mode: 'repulse' },
+                            onclick: { enable: false, mode: 'push' },
+                            resize: true
+                        },
+                        modes: {
+                            repulse: { distance: 100, duration: 0.4 },
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+        }
+
+        // ==================== SCROLL REVEAL ANIMATIONS ==================== 
+        function initScrollAnimations() {
+            const revealElements = document.querySelectorAll('.reveal-left, .reveal-right, .reveal-top, .reveal-bottom');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+        }
+
+        // ==================== SMOOTH SCROLL ==================== 
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href !== '#' && href.length > 1) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        
+                        if (target) {
+                            const offsetTop = target.offsetTop - 70;
+                            window.scrollTo({
+                                top: offsetTop,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
+        // ==================== LUCIDE ICONS INITIALIZATION ==================== 
+        function initLucideIcons() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+
+        // ==================== CONTACT FORM HANDLING ==================== 
+        function initContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Simple message box instead of alert/confirm
+                    alert('Thank you for your inquiry! We will contact you shortly on 9098329768.');
+                    
+                    // Reset form after submission
+                    contactForm.reset();
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>
